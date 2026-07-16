@@ -18,6 +18,7 @@ This workspace provides a complete integration of UFACTORY XArm robotic arms wit
 x_air/
 ├── src/                          # ROS 2 source packages
 │   ├── xarm_can/                # CAN communication library (C++)
+│   ├── openarm_description/     # Imported OpenArm URDF definitions and models
 │   ├── xarm_description/        # URDF definitions and arm models
 │   ├── xarm_teleop/             # Teleoperation control nodes
 │   │   ├── bin/                 # Compiled control binaries
@@ -34,6 +35,12 @@ x_air/
 ```
 
 ## Packages
+
+### openarm_description
+**Imported OpenArm URDF definitions and model files**
+- Parametric URDF generation via Xacro
+- OpenArm-specific meshes and robot configuration
+- Imported from `D:\openarm_description` on 2026-07-16
 
 ### xarm_description
 **Robot URDF definitions and model files**

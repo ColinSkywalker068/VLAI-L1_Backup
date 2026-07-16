@@ -1,12 +1,14 @@
 # VLAI L1 control-stack backup
 
 This repository preserves the control software and deployed runtime configuration
-from the VLAI L1 onboard computer. The snapshot was assembled on 2026-07-16
-(Asia/Shanghai) from the live host at `/home/sunrise`.
+from the VLAI L1 onboard computer. The core snapshot was assembled on 2026-07-16
+(Asia/Shanghai) from the live host at `/home/sunrise`, with one additional ROS 2
+description package imported the same day from `D:\openarm_description`.
 
 ## Contents
 
 - `backup/workspace/src/xarm_can`: SocketCAN and Damiao motor support code.
+- `backup/workspace/src/openarm_description`: imported OpenArm URDF/Xacro, meshes, and configuration.
 - `backup/workspace/src/xarm_description`: URDF/Xacro, meshes, and robot configuration.
 - `backup/workspace/src/xarm_ros2`: ROS 2 hardware, bringup, and MoveIt support.
 - `backup/workspace/src/xarm_teleop`: teleoperation launch scripts, configuration, and ARM64 binaries.

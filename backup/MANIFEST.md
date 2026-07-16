@@ -2,8 +2,9 @@
 
 Snapshot date: 2026-07-16 (Asia/Shanghai)
 
-| Backup path | Onboard source path |
+| Backup path | Source path |
 | --- | --- |
+| `workspace/src/openarm_description` | `D:\openarm_description` |
 | `workspace/src/xarm_can` | `/home/sunrise/xarm_ros2_ws/src/xarm_can` |
 | `workspace/src/xarm_description` | `/home/sunrise/xarm_ros2_ws/src/xarm_description` |
 | `workspace/src/xarm_ros2` | `/home/sunrise/xarm_ros2_ws/src/xarm_ros2` |
