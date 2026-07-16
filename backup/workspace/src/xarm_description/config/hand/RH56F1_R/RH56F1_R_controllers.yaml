@@ -1,0 +1,83 @@
+# ============================================
+# RH56F1_R 灵巧手控制器配置
+# ============================================
+
+controller_manager:
+  ros__parameters:
+    update_rate: 100  # Hz
+
+    joint_state_broadcaster:
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    RH56F1_R_trajectory_controller:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+    RH56F1_R_position_controller:
+      type: position_controllers/JointGroupPositionController
+
+joint_state_broadcaster:
+  ros__parameters:
+    publish_rate: 100.0
+    use_local_timestamp: true
+
+RH56F1_R_trajectory_controller:
+  ros__parameters:
+    joints:
+      - right_thumb_1_joint
+      - right_thumb_2_joint
+      - right_index_1_joint
+      - right_middle_1_joint
+      - right_ring_1_joint
+      - right_little_1_joint
+
+    command_interfaces:
+      - position
+
+    state_interfaces:
+      - position
+      - velocity
+
+    state_publish_rate: 100.0
+    action_monitor_rate: 20.0
+    allow_integration_in_goal_trajectories: true
+
+    constraints:
+      stopped_velocity_tolerance: 0.01
+      goal_time: 0.0
+      right_thumb_1_joint:
+        trajectory: 0.05
+        goal: 0.03
+      right_thumb_2_joint:
+        trajectory: 0.05
+        goal: 0.03
+      right_index_1_joint:
+        trajectory: 0.05
+        goal: 0.03
+      right_middle_1_joint:
+        trajectory: 0.05
+        goal: 0.03
+      right_ring_1_joint:
+        trajectory: 0.05
+        goal: 0.03
+      right_little_1_joint:
+        trajectory: 0.05
+        goal: 0.03
+
+RH56F1_R_position_controller:
+  ros__parameters:
+    joints:
+      - right_thumb_1_joint
+      - right_thumb_2_joint
+      - right_index_1_joint
+      - right_middle_1_joint
+      - right_ring_1_joint
+      - right_little_1_joint
+
+    command_interfaces:
+      - position
+
+    state_interfaces:
+      - position
+      - velocity
+
+    state_publish_rate: 100.0

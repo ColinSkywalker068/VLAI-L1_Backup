@@ -1,0 +1,10 @@
+[Unit]
+Description=Set CPU governor to performance for xArm teleoperation
+
+[Service]
+Type=oneshot
+ExecStart=/opt/xarm_can/set_cpu_performance.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

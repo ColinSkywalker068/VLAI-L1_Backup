@@ -1,0 +1,108 @@
+<?xml version="1.0"?>
+<!-- 
+============================================
+RH56F1_R ros2_control 硬件接口配置
+============================================
+这个文件定义灵巧手的硬件控制接口
+============================================
+-->
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+  <xacro:macro name="RH56F1_R_ros2_control" params="name:=RH56F1_R use_fake_hardware:=true sim_mode:=false">
+
+    <ros2_control name="${name}" type="system">
+
+      <hardware>
+        <xacro:if value="${use_fake_hardware}">
+          <plugin>mock_components/GenericSystem</plugin>
+          <param name="mock_robot_commands">true</param>
+        </xacro:if>
+        
+        <xacro:unless value="${use_fake_hardware}">
+          <!-- 真实硬件插件 - 需要后续开发 -->
+          <plugin>mock_components/GenericSystem</plugin>
+        </xacro:unless>
+      </hardware>
+
+      <!-- 大拇指侧摆关节 (0-120度) -->
+      <joint name="right_thumb_1_joint">
+        <command_interface name="position">
+          <param name="min">0</param>
+          <param name="max">2.0944</param>
+        </command_interface>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+        <state_interface name="velocity"/>
+        <state_interface name="effort"/>
+      </joint>
+
+      <!-- 大拇指弯曲关节 (0-27.19度) -->
+      <joint name="right_thumb_2_joint">
+        <command_interface name="position">
+          <param name="min">0</param>
+          <param name="max">0.4746</param>
+        </command_interface>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+        <state_interface name="velocity"/>
+        <state_interface name="effort"/>
+      </joint>
+
+      <!-- 食指弯曲关节 (0-87.58度) -->
+      <joint name="right_index_1_joint">
+        <command_interface name="position">
+          <param name="min">0</param>
+          <param name="max">1.5286</param>
+        </command_interface>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+        <state_interface name="velocity"/>
+        <state_interface name="effort"/>
+      </joint>
+
+      <!-- 中指弯曲关节 (0-87.58度) -->
+      <joint name="right_middle_1_joint">
+        <command_interface name="position">
+          <param name="min">0</param>
+          <param name="max">1.5286</param>
+        </command_interface>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+        <state_interface name="velocity"/>
+        <state_interface name="effort"/>
+      </joint>
+
+      <!-- 无名指弯曲关节 (0-87.58度) -->
+      <joint name="right_ring_1_joint">
+        <command_interface name="position">
+          <param name="min">0</param>
+          <param name="max">1.5286</param>
+        </command_interface>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+        <state_interface name="velocity"/>
+        <state_interface name="effort"/>
+      </joint>
+
+      <!-- 小指弯曲关节 (0-87.58度) -->
+      <joint name="right_little_1_joint">
+        <command_interface name="position">
+          <param name="min">0</param>
+          <param name="max">1.5286</param>
+        </command_interface>
+        <state_interface name="position">
+          <param name="initial_value">0.0</param>
+        </state_interface>
+        <state_interface name="velocity"/>
+        <state_interface name="effort"/>
+      </joint>
+
+    </ros2_control>
+  </xacro:macro>
+
+</robot>

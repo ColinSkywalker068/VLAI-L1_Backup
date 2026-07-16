@@ -1,0 +1,12 @@
+[Unit]
+Description=Rename xArm CAN interfaces based on USB port location
+After=network.target systemd-udevd.service
+Wants=systemd-udevd.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/xarm_can/rename_can_interfaces.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target
