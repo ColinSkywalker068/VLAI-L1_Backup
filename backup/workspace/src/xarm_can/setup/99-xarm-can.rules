@@ -1,0 +1,8 @@
+# Persistent CAN interface naming for xArm bimanual robot
+# Bind specific USB CAN devices to can0 and can1 by physical USB port location
+
+# Left arm CAN interface (USB port 0:1.4.1:1.0) -> can0
+ENV{ID_PATH}=="platform-xhci-hcd.2.auto-usb-0:1.4.1:1.0", SUBSYSTEM=="net", ACTION=="add", NAME="can0"
+
+# Right arm CAN interface (USB port 0:1.4.2:1.0) -> can1
+ENV{ID_PATH}=="platform-xhci-hcd.2.auto-usb-0:1.4.2:1.0", SUBSYSTEM=="net", ACTION=="add", NAME="can1"

@@ -1,0 +1,21 @@
+[Unit]
+Description=xArm right unilateral teleoperation with realtime scheduling
+After=xarm-cpu-performance.service
+Wants=xarm-cpu-performance.service
+
+[Service]
+Type=simple
+User=root
+Environment=HOME=/home/sunrise USER=sunrise LOGNAME=sunrise XARM_RT_PRIORITY=20
+WorkingDirectory=/home/sunrise/xarm_ros2_ws/src/xarm_teleop
+CPUSchedulingPolicy=fifo
+CPUSchedulingPriority=20
+LimitRTPRIO=95
+LimitMEMLOCK=infinity
+KillSignal=SIGINT
+TimeoutStopSec=5
+ExecStart=/opt/xarm_teleop/launch_unilateral_rt.sh right_arm
+ExecStopPost=/opt/xarm_teleop/disable_unilateral_pair.sh right_arm
+
+[Install]
+WantedBy=multi-user.target

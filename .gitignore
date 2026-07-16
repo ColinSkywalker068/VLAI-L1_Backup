@@ -1,0 +1,23 @@
+# Generated ROS 2 workspace state
+build/
+install/
+log/
+
+# Runtime and editor noise
+__pycache__/
+*.py[cod]
+*.swp
+*.swo
+.DS_Store
+.vscode/
+.idea/
+
+# Credentials and local environment files
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+auth.json
+hosts.yml
